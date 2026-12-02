@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7fb">
   <title>Avery Morgan — Developer</title>
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Storage can be unavailable in privacy-restricted contexts.
+      }
+    })();
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -389,11 +401,6 @@
     const root = document.documentElement;
     const themeToggle = document.querySelector(".theme-toggle");
     const themeIcon = themeToggle.querySelector("span");
-    const savedTheme = localStorage.getItem("portfolio-theme");
-
-    if (savedTheme === "light" || savedTheme === "dark") {
-      root.dataset.theme = savedTheme;
-    }
 
     function updateThemeButton() {
       const isDark = root.dataset.theme
